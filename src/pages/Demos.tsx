@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Play, ShoppingCart, Package, Store, DollarSign, Heart, Check } from "lucide-react";
+import { Play, Heart, Check, Percent, DollarSign, Store, Coins } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const causes = [
@@ -29,93 +30,288 @@ const causes = [
   }
 ];
 
-function CustomerFundedDemo() {
-  const [selectedCause, setSelectedCause] = useState<number | null>(null);
+function RoundUpDemo() {
+  const [orderTotal] = useState(47.23);
+  const roundUpAmount = (Math.ceil(orderTotal) - orderTotal).toFixed(2);
   const [confirmed, setConfirmed] = useState(false);
-
-  const handleSelectCause = () => {
-    if (selectedCause !== null) {
-      setConfirmed(true);
-      setTimeout(() => setConfirmed(false), 3000);
-    }
-  };
+  const [selectedCause, setSelectedCause] = useState<number>(1);
 
   return (
     <div className="max-w-md mx-auto">
       <Card className="border-border">
         <CardContent className="pt-6 space-y-4">
           <div className="text-center space-y-2">
-            <h3 className="text-2xl font-bold">YOU SHOP. SOMEONE SMILES.</h3>
+            <h3 className="text-2xl font-bold">ROUND UP FOR GOOD</h3>
             <p className="text-muted-foreground">
-              Fandy connects your purchase with real impact.{" "}
-              <button className="text-primary hover:underline font-medium">Select cause</button>
+              Round up your order total and donate the difference
             </p>
           </div>
 
-          <div className="grid gap-3">
-            {causes.map((cause) => (
-              <button
-                key={cause.id}
-                onClick={() => setSelectedCause(cause.id)}
-                className={cn(
-                  "relative border rounded-lg p-3 text-left transition-all hover:border-primary/50",
-                  selectedCause === cause.id
-                    ? "border-primary bg-primary/5 ring-2 ring-primary/20"
-                    : "border-border bg-card"
-                )}
-              >
-                <div className="flex gap-3 items-start">
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">Your Order</span>
+              <span className="text-lg font-bold">${orderTotal}</span>
+            </div>
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">Rounded To</span>
+              <span className="text-lg font-bold">${Math.ceil(orderTotal).toFixed(2)}</span>
+            </div>
+            <div className="flex items-center justify-between text-primary">
+              <span className="text-sm font-medium">Round-Up Donation</span>
+              <span className="text-lg font-bold">${roundUpAmount}</span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">Supporting:</p>
+            <div className="grid gap-2">
+              {causes.slice(0, 2).map((cause) => (
+                <button
+                  key={cause.id}
+                  onClick={() => setSelectedCause(cause.id)}
+                  className={cn(
+                    "flex items-center gap-2 p-2 rounded border text-left transition-all",
+                    selectedCause === cause.id
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-primary/50"
+                  )}
+                >
                   <img
                     src={cause.image}
                     alt={cause.name}
-                    className="w-16 h-16 rounded object-cover"
+                    className="w-10 h-10 rounded object-cover"
                   />
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-semibold text-sm">{cause.name}</h4>
-                    {cause.organizations && (
-                      <p className="text-xs text-muted-foreground">
-                        {cause.organizations} Organizations
-                      </p>
-                    )}
-                    {cause.location && (
-                      <p className="text-xs text-muted-foreground">{cause.location}</p>
-                    )}
-                    <p className="text-xs text-primary font-medium mt-1">
-                      {cause.raised} raised
-                    </p>
+                    <p className="text-xs font-medium">{cause.name}</p>
+                    <p className="text-xs text-muted-foreground">{cause.raised} raised</p>
                   </div>
                   {selectedCause === cause.id && (
-                    <Check className="h-5 w-5 text-primary flex-shrink-0" />
+                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
                   )}
-                </div>
-              </button>
-            ))}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {selectedCause !== null && (
-            <div className="space-y-2 animate-fade-in">
-              <div className="text-sm">
-                <p>You spent from <span className="font-semibold">$10.11</span> - Donation <span className="font-semibold text-primary">$5.00</span></p>
-                <p className="text-muted-foreground">or</p>
-                <p>You spent from <span className="font-semibold">$30.00</span> - Donation <span className="font-semibold text-primary">5.00%</span></p>
-              </div>
-
-              {confirmed && (
-                <div className="text-center text-sm text-primary font-medium animate-fade-in">
-                  The cause will be applied to your order! Thank you!
-                </div>
-              )}
+          {confirmed && (
+            <div className="text-center text-sm text-primary font-medium animate-fade-in">
+              Thank you! Your round-up donation has been added.
             </div>
           )}
 
           <Button
-            onClick={handleSelectCause}
-            disabled={selectedCause === null}
+            onClick={() => {
+              setConfirmed(true);
+              setTimeout(() => setConfirmed(false), 3000);
+            }}
             className="w-full"
             size="lg"
           >
+            <Coins className="h-4 w-4 mr-2" />
+            Add Round-Up Donation
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function CustomAmountDemo() {
+  const [donationAmount, setDonationAmount] = useState<string>("5.00");
+  const [selectedCause, setSelectedCause] = useState<number>(1);
+  const [confirmed, setConfirmed] = useState(false);
+
+  return (
+    <div className="max-w-md mx-auto">
+      <Card className="border-border">
+        <CardContent className="pt-6 space-y-4">
+          <div className="text-center space-y-2">
+            <h3 className="text-2xl font-bold">CHOOSE YOUR IMPACT</h3>
+            <p className="text-muted-foreground">
+              Enter any amount you'd like to donate
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Donation Amount</label>
+              <div className="relative">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                <Input
+                  type="number"
+                  value={donationAmount}
+                  onChange={(e) => setDonationAmount(e.target.value)}
+                  className="pl-7"
+                  step="0.01"
+                  min="0.01"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2">
+              {[5, 10, 25, 50].map((amount) => (
+                <button
+                  key={amount}
+                  onClick={() => setDonationAmount(amount.toFixed(2))}
+                  className="py-2 rounded border border-border bg-card hover:border-primary/50 text-sm font-medium transition-all"
+                >
+                  ${amount}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">Select a cause:</p>
+            <div className="grid gap-2">
+              {causes.map((cause) => (
+                <button
+                  key={cause.id}
+                  onClick={() => setSelectedCause(cause.id)}
+                  className={cn(
+                    "flex items-center gap-2 p-2 rounded border text-left transition-all",
+                    selectedCause === cause.id
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-primary/50"
+                  )}
+                >
+                  <img
+                    src={cause.image}
+                    alt={cause.name}
+                    className="w-10 h-10 rounded object-cover"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium">{cause.name}</p>
+                    <p className="text-xs text-muted-foreground">{cause.raised} raised</p>
+                  </div>
+                  {selectedCause === cause.id && (
+                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {confirmed && (
+            <div className="text-center text-sm text-primary font-medium animate-fade-in">
+              Thank you for your ${donationAmount} donation!
+            </div>
+          )}
+
+          <Button
+            onClick={() => {
+              setConfirmed(true);
+              setTimeout(() => setConfirmed(false), 3000);
+            }}
+            className="w-full"
+            size="lg"
+            disabled={!donationAmount || parseFloat(donationAmount) <= 0}
+          >
             <Heart className="h-4 w-4 mr-2" />
-            Select causes
+            Donate ${donationAmount || "0.00"}
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function PercentDemo() {
+  const [orderTotal] = useState(85.50);
+  const [percentage, setPercentage] = useState<number>(5);
+  const [selectedCause, setSelectedCause] = useState<number>(1);
+  const [confirmed, setConfirmed] = useState(false);
+  const donationAmount = (orderTotal * percentage / 100).toFixed(2);
+
+  return (
+    <div className="max-w-md mx-auto">
+      <Card className="border-border">
+        <CardContent className="pt-6 space-y-4">
+          <div className="text-center space-y-2">
+            <h3 className="text-2xl font-bold">PERCENTAGE-BASED GIVING</h3>
+            <p className="text-muted-foreground">
+              Donate a percentage of your order total
+            </p>
+          </div>
+
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">Your Order</span>
+              <span className="text-lg font-bold">${orderTotal}</span>
+            </div>
+            <div className="flex items-center justify-between text-primary">
+              <span className="text-sm font-medium">Your Donation ({percentage}%)</span>
+              <span className="text-lg font-bold">${donationAmount}</span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Choose Percentage</label>
+            <div className="grid grid-cols-5 gap-2">
+              {[1, 2, 5, 10, 15].map((pct) => (
+                <button
+                  key={pct}
+                  onClick={() => setPercentage(pct)}
+                  className={cn(
+                    "py-2 rounded border text-sm font-medium transition-all",
+                    percentage === pct
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card hover:border-primary/50"
+                  )}
+                >
+                  {pct}%
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs text-muted-foreground">Supporting:</p>
+            <div className="grid gap-2">
+              {causes.slice(0, 2).map((cause) => (
+                <button
+                  key={cause.id}
+                  onClick={() => setSelectedCause(cause.id)}
+                  className={cn(
+                    "flex items-center gap-2 p-2 rounded border text-left transition-all",
+                    selectedCause === cause.id
+                      ? "border-primary bg-primary/5"
+                      : "border-border hover:border-primary/50"
+                  )}
+                >
+                  <img
+                    src={cause.image}
+                    alt={cause.name}
+                    className="w-10 h-10 rounded object-cover"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium">{cause.name}</p>
+                    <p className="text-xs text-muted-foreground">{cause.raised} raised</p>
+                  </div>
+                  {selectedCause === cause.id && (
+                    <Check className="h-4 w-4 text-primary flex-shrink-0" />
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {confirmed && (
+            <div className="text-center text-sm text-primary font-medium animate-fade-in">
+              Thank you! {percentage}% donation added to your order.
+            </div>
+          )}
+
+          <Button
+            onClick={() => {
+              setConfirmed(true);
+              setTimeout(() => setConfirmed(false), 3000);
+            }}
+            className="w-full"
+            size="lg"
+          >
+            <Percent className="h-4 w-4 mr-2" />
+            Add {percentage}% Donation
           </Button>
         </CardContent>
       </Card>
@@ -125,7 +321,7 @@ function CustomerFundedDemo() {
 
 function StoreFundedDemo() {
   const [orderTotal] = useState(49.99);
-  const donationPercentage = 2;
+  const donationPercentage = 3;
   const donationAmount = (orderTotal * donationPercentage / 100).toFixed(2);
 
   return (
@@ -175,155 +371,8 @@ function StoreFundedDemo() {
           </div>
 
           <Button className="w-full" size="lg">
-            <ShoppingCart className="h-4 w-4 mr-2" />
+            <Store className="h-4 w-4 mr-2" />
             Complete Purchase
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-function ProductPageDemo() {
-  const [addedDonation, setAddedDonation] = useState(false);
-
-  return (
-    <div className="max-w-md mx-auto">
-      <Card className="border-border">
-        <CardContent className="pt-6 space-y-4">
-          <div className="border-b border-border pb-4">
-            <h3 className="text-xl font-bold mb-2">Premium Eco Tote Bag</h3>
-            <p className="text-2xl font-bold text-primary">$29.99</p>
-          </div>
-
-          <div className="bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20 rounded-lg p-4">
-            <div className="flex items-start gap-3">
-              <Heart className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-              <div className="space-y-2 flex-1">
-                <h4 className="font-semibold">Add Impact to Your Purchase</h4>
-                <p className="text-sm text-muted-foreground">
-                  Add a $1 donation to support local environmental initiatives
-                </p>
-                <Button
-                  onClick={() => setAddedDonation(!addedDonation)}
-                  variant={addedDonation ? "default" : "outline"}
-                  className="w-full"
-                >
-                  {addedDonation ? (
-                    <>
-                      <Check className="h-4 w-4 mr-2" />
-                      Donation Added
-                    </>
-                  ) : (
-                    "Add $1 Donation"
-                  )}
-                </Button>
-              </div>
-            </div>
-          </div>
-
-          <Button className="w-full" size="lg">
-            <ShoppingCart className="h-4 w-4 mr-2" />
-            Add to Cart
-          </Button>
-        </CardContent>
-      </Card>
-    </div>
-  );
-}
-
-function CartPageDemo() {
-  const [donationAmount, setDonationAmount] = useState<number>(5);
-  const [selectedCause, setSelectedCause] = useState<number>(1);
-
-  const cartTotal = 85.97;
-  const finalTotal = (cartTotal + donationAmount).toFixed(2);
-
-  return (
-    <div className="max-w-md mx-auto">
-      <Card className="border-border">
-        <CardContent className="pt-6 space-y-4">
-          <h3 className="text-xl font-bold">Shopping Cart</h3>
-
-          <div className="space-y-2 pb-4 border-b border-border">
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Subtotal (3 items)</span>
-              <span>${cartTotal}</span>
-            </div>
-          </div>
-
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 space-y-3">
-            <div className="flex items-center gap-2">
-              <Heart className="h-5 w-5 text-primary" />
-              <h4 className="font-semibold">Add a donation</h4>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2">
-              {[2, 5, 10, 20].map((amount) => (
-                <button
-                  key={amount}
-                  onClick={() => setDonationAmount(amount)}
-                  className={cn(
-                    "py-2 rounded border text-sm font-medium transition-all",
-                    donationAmount === amount
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card hover:border-primary/50"
-                  )}
-                >
-                  ${amount}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xs text-muted-foreground">Select a cause:</p>
-              <div className="grid gap-2">
-                {causes.slice(0, 2).map((cause) => (
-                  <button
-                    key={cause.id}
-                    onClick={() => setSelectedCause(cause.id)}
-                    className={cn(
-                      "flex items-center gap-2 p-2 rounded border text-left transition-all",
-                      selectedCause === cause.id
-                        ? "border-primary bg-primary/5"
-                        : "border-border hover:border-primary/50"
-                    )}
-                  >
-                    <img
-                      src={cause.image}
-                      alt={cause.name}
-                      className="w-10 h-10 rounded object-cover"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs font-medium">{cause.name}</p>
-                      <p className="text-xs text-muted-foreground">{cause.raised} raised</p>
-                    </div>
-                    {selectedCause === cause.id && (
-                      <Check className="h-4 w-4 text-primary flex-shrink-0" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-2 pt-4 border-t border-border">
-            <div className="flex justify-between text-sm">
-              <span className="text-muted-foreground">Cart Total</span>
-              <span>${cartTotal}</span>
-            </div>
-            <div className="flex justify-between text-sm text-primary">
-              <span className="font-medium">Donation</span>
-              <span className="font-medium">+${donationAmount.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between text-lg font-bold pt-2">
-              <span>Total</span>
-              <span>${finalTotal}</span>
-            </div>
-          </div>
-
-          <Button className="w-full" size="lg">
-            Proceed to Checkout
           </Button>
         </CardContent>
       </Card>
@@ -343,40 +392,74 @@ export default function Demos() {
         </p>
       </div>
 
-      <Tabs defaultValue="customer-funded" className="w-full">
+      <Tabs defaultValue="round-up" className="w-full">
         <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4">
-          <TabsTrigger value="customer-funded">
+          <TabsTrigger value="round-up">
+            <Coins className="h-4 w-4 mr-2" />
+            Round-Up
+          </TabsTrigger>
+          <TabsTrigger value="custom-amount">
             <DollarSign className="h-4 w-4 mr-2" />
-            Customer-Funded
+            Custom Amount
+          </TabsTrigger>
+          <TabsTrigger value="percent">
+            <Percent className="h-4 w-4 mr-2" />
+            Percent
           </TabsTrigger>
           <TabsTrigger value="store-funded">
             <Store className="h-4 w-4 mr-2" />
-            Store-Funded
-          </TabsTrigger>
-          <TabsTrigger value="product-page">
-            <Package className="h-4 w-4 mr-2" />
-            Product Page
-          </TabsTrigger>
-          <TabsTrigger value="cart-page">
-            <ShoppingCart className="h-4 w-4 mr-2" />
-            Cart Page
+            Store Funded
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="customer-funded" className="space-y-4">
+        <TabsContent value="round-up" className="space-y-4">
           <div className="space-y-4">
             <Card className="border-primary/20">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Play className="h-5 w-5 text-primary" />
-                  Customer-Funded Campaign Demo
+                  Round-Up Donation Demo
                 </CardTitle>
                 <CardDescription>
-                  Try selecting a cause and see how customers can add donations at checkout.
+                  Round up your order total and donate the difference to a cause you care about.
                 </CardDescription>
               </CardHeader>
             </Card>
-            <CustomerFundedDemo />
+            <RoundUpDemo />
+          </div>
+        </TabsContent>
+
+        <TabsContent value="custom-amount" className="space-y-4">
+          <div className="space-y-4">
+            <Card className="border-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Play className="h-5 w-5 text-primary" />
+                  Custom Amount Donation Demo
+                </CardTitle>
+                <CardDescription>
+                  Choose exactly how much you'd like to donate at checkout.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <CustomAmountDemo />
+          </div>
+        </TabsContent>
+
+        <TabsContent value="percent" className="space-y-4">
+          <div className="space-y-4">
+            <Card className="border-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Play className="h-5 w-5 text-primary" />
+                  Percentage-Based Donation Demo
+                </CardTitle>
+                <CardDescription>
+                  Add a donation based on a percentage of your order total.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+            <PercentDemo />
           </div>
         </TabsContent>
 
@@ -394,40 +477,6 @@ export default function Demos() {
               </CardHeader>
             </Card>
             <StoreFundedDemo />
-          </div>
-        </TabsContent>
-
-        <TabsContent value="product-page" className="space-y-4">
-          <div className="space-y-4">
-            <Card className="border-primary/20">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Play className="h-5 w-5 text-primary" />
-                  Product Page Integration Demo
-                </CardTitle>
-                <CardDescription>
-                  Try adding a donation directly from a product page.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-            <ProductPageDemo />
-          </div>
-        </TabsContent>
-
-        <TabsContent value="cart-page" className="space-y-4">
-          <div className="space-y-4">
-            <Card className="border-primary/20">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Play className="h-5 w-5 text-primary" />
-                  Cart Page Integration Demo
-                </CardTitle>
-                <CardDescription>
-                  Adjust donation amounts and select causes from the cart.
-                </CardDescription>
-              </CardHeader>
-            </Card>
-            <CartPageDemo />
           </div>
         </TabsContent>
       </Tabs>
