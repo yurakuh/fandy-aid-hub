@@ -14,6 +14,7 @@ import ImpactAutomation from "./pages/ImpactAutomation";
 import Analytics from "./pages/Analytics";
 import FAQs from "./pages/FAQs";
 import Contact from "./pages/Contact";
+import Demos from "./pages/Demos";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,6 +35,7 @@ const App = () => (
             <Route path="/app-blocks-embeds" element={<AppBlocksEmbeds />} />
             <Route path="/impact-automation" element={<ImpactAutomation />} />
             <Route path="/analytics" element={<Analytics />} />
+            <Route path="/demos" element={<Demos />} />
             <Route path="/faqs" element={<FAQs />} />
             <Route path="/contact" element={<Contact />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

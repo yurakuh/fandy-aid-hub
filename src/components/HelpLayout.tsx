@@ -1,6 +1,6 @@
 import { ReactNode, useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Book, DollarSign, Store, Rocket, CircleHelp as HelpCircle, Mail, Info, Puzzle, Sparkles, BarChart3, Menu, X } from "lucide-react";
+import { Book, DollarSign, Store, Rocket, CircleHelp as HelpCircle, Mail, Info, Puzzle, Sparkles, BarChart3, Menu, X, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -17,6 +17,7 @@ const navItems = [
   { title: "App Blocks & Embeds", url: "/app-blocks-embeds", icon: Puzzle },
   { title: "Impact Automation", url: "/impact-automation", icon: Sparkles },
   { title: "Analytics & Reporting", url: "/analytics", icon: BarChart3 },
+  { title: "Demos", url: "/demos", icon: Play },
   { title: "FAQs", url: "/faqs", icon: HelpCircle },
   { title: "Contact Support", url: "/contact", icon: Mail },
 ];
