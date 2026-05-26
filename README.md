@@ -1,73 +1,37 @@
-# Welcome to your Lovable project
+# Vintage Sourcing Bureau Site
 
-## Project info
+This project is a Vite + React + TypeScript frontend for a Russian-language editorial website.
 
-**URL**: https://lovable.dev/projects/b2fcea9c-8671-4522-87c9-a4867b0bf09a
+## Run locally
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/b2fcea9c-8671-4522-87c9-a4867b0bf09a) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Build
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+## GitHub Pages deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+A GitHub Actions workflow is included at `.github/workflows/deploy-gh-pages.yml`.
 
-## What technologies are used for this project?
+### One-time repository setup
 
-This project is built with:
+1. Push this branch to GitHub.
+2. In GitHub: **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Ensure your default branch is `main` (or change the workflow trigger branch accordingly).
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+### How it works
 
-## How can I deploy this project?
+- On every push to `main`, Actions runs:
+  - `npm ci`
+  - `npm run build:gh`
+- `build:gh` builds with relative asset paths (`--base=./`) and creates `dist/404.html` from `index.html` so React Router deep-links work on Pages.
+- The artifact is deployed with `actions/deploy-pages`.
 
-Simply open [Lovable](https://lovable.dev/projects/b2fcea9c-8671-4522-87c9-a4867b0bf09a) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+After first successful deploy, GitHub shows the live URL in **Actions** and **Pages** settings.
