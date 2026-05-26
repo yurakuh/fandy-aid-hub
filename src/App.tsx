@@ -1,50 +1,53 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { HelpLayout } from "./components/HelpLayout";
-import Introduction from "./pages/Introduction";
-import UnderstandingCampaigns from "./pages/UnderstandingCampaigns";
-import CustomerFunded from "./pages/CustomerFunded";
-import StoreFunded from "./pages/StoreFunded";
-import GettingStarted from "./pages/GettingStarted";
-import AppBlocksEmbeds from "./pages/AppBlocksEmbeds";
-import ImpactAutomation from "./pages/ImpactAutomation";
-import Analytics from "./pages/Analytics";
-import FAQs from "./pages/FAQs";
-import Contact from "./pages/Contact";
-import Demos from "./pages/Demos";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
+import HomePage from './pages/HomePage';
+import CatalogPage from './pages/CatalogPage';
+import ProductPage from './pages/ProductPage';
+import ForDesignersPage from './pages/ForDesignersPage';
+import ProcessPage from './pages/ProcessPage';
+import RestorationPage from './pages/RestorationPage';
+import ContactPage from './pages/ContactPage';
 
-const queryClient = new QueryClient();
+const links = [
+  ['Главная', '/'],
+  ['Каталог', '/catalog'],
+  ['Для дизайнеров', '/for-designers'],
+  ['Процесс', '/process'],
+  ['Реставрация', '/restoration'],
+  ['Контакты', '/contact'],
+];
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <HelpLayout>
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-stone-50 text-zinc-800">
+        <header className="border-b border-zinc-200/80">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+            <div>
+              <p className="font-serif text-2xl tracking-wide">Atelier Nord Est</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">Vintage Sourcing Bureau · Europe</p>
+            </div>
+            <nav className="hidden gap-6 text-sm md:flex">
+              {links.map(([label, href]) => (
+                <NavLink key={href} to={href} className={({ isActive }) => (isActive ? 'text-amber-900' : 'text-zinc-700')}>
+                  {label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-6xl px-6 py-12">
           <Routes>
-            <Route path="/" element={<Introduction />} />
-            <Route path="/understanding-campaigns" element={<UnderstandingCampaigns />} />
-            <Route path="/customer-funded" element={<CustomerFunded />} />
-            <Route path="/store-funded" element={<StoreFunded />} />
-            <Route path="/getting-started" element={<GettingStarted />} />
-            <Route path="/app-blocks-embeds" element={<AppBlocksEmbeds />} />
-            <Route path="/impact-automation" element={<ImpactAutomation />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/demos" element={<Demos />} />
-            <Route path="/faqs" element={<FAQs />} />
-            <Route path="/contact" element={<Contact />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/catalog" element={<CatalogPage />} />
+            <Route path="/catalog/:id" element={<ProductPage />} />
+            <Route path="/for-designers" element={<ForDesignersPage />} />
+            <Route path="/process" element={<ProcessPage />} />
+            <Route path="/restoration" element={<RestorationPage />} />
+            <Route path="/contact" element={<ContactPage />} />
           </Routes>
-        </HelpLayout>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+        </main>
+      </div>
+    </BrowserRouter>
+  );
+}
